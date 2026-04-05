@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>70 жас мерей той</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0e8dd;
+            font-family: 'Segoe UI', 'Montserrat', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .invitation-card {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+
+        /* ФОТО БЛОГЫ - ГРАДИЕНТТІ АШЫЛУ ЭФФЕКТІСІ БАР */
+        .hero-photo {
+            position: relative;
+            width: 100%;
+            display: block;
+        }
+
+        .hero-photo img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ФОТОНЫҢ ҮСТІНЕ ТҮСЕТІН ГРАДИЕНТ (жоғарыдан төмен қарай ағарады) */
+        .gradient-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(to bottom, 
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.3) 20%,
+                rgba(255, 255, 255, 0.7) 50%,
+                rgba(255, 255, 255, 0.95) 70%,
+                rgba(255, 255, 255, 1) 100%);
+            pointer-events: none;
+        }
+
+        /* Мәтін бөлігі - енді фотоның үстінен басталады */
+        .content {
+            position: relative;
+            margin-top: -30px;
+            padding: 0 25px 40px;
+            background: transparent;
+            z-index: 2;
+        }
+
+        /* Исемдер блогы - енді фотоның үстінде */
+        .names {
+            margin-bottom: 20px;
+            padding-top: 20px;
+        }
+
+        .names h1 {
+            font-size: 36px;
+            color: #2c3e2f;
+            letter-spacing: 2px;
+            margin: 5px 0;
+            text-shadow: 0 2px 5px rgba(255,255,255,0.8);
+        }
+
+        .names p {
+            font-size: 18px;
+            color: #a0522d;
+            font-weight: 600;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: #d4a373;
+            margin: 15px auto;
+            border-radius: 3px;
+        }
+
+        /* Шақыру мәтіні */
+        .invite-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #4a3728;
+            margin: 20px 0;
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            border-radius: 30px;
+        }
+
+        .invite-text strong {
+            color: #b5651e;
+            font-size: 18px;
+        }
+
+        /* Дата және уақыт */
+        .date-time {
+            background: #fdf8f0;
+            padding: 15px;
+            border-radius: 30px;
+            margin: 20px 0;
+        }
+
+        .date-time .date {
+            font-size: 24px;
+            font-weight: bold;
+            color: #b5651e;
+        }
+
+        .date-time .time {
+            font-size: 20px;
+            font-weight: bold;
+            color: #5d3a1a;
+            margin-top: 5px;
+        }
+
+        /* Мекен-жай */
+        .location {
+            background: #fdf8f0;
+            padding: 15px;
+            border-radius: 30px;
+            margin: 20px 0;
+        }
+
+        .location h3 {
+            color: #b5651e;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .location p {
+            font-size: 15px;
+            color: #3a2a1a;
+        }
+
+        .location .venue {
+            font-weight: bold;
+            color: #b5651e;
+            margin-top: 5px;
+        }
+
+        /* Таймер */
+        .countdown {
+            background: #2c3e2f;
+            padding: 20px;
+            border-radius: 30px;
+            margin: 20px 0;
+            color: white;
+        }
+
+        .countdown h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .timer-block {
+            text-align: center;
+        }
+
+        .timer-block span {
+            font-size: 28px;
+            font-weight: bold;
+            display: block;
+            font-family: monospace;
+        }
+
+        .timer-block label {
+            font-size: 10px;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        /* Растау формасы */
+        .rsvp {
+            background: #fdf8f0;
+            padding: 20px;
+            border-radius: 30px;
+            margin: 20px 0;
+        }
+
+        .rsvp h3 {
+            color: #b5651e;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .rsvp input, .rsvp textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #e0d0b8;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .rsvp textarea {
+            border-radius: 20px;
+            resize: vertical;
+        }
+
+        .radio-group {
+            text-align: left;
+            margin: 10px 0;
+        }
+
+        .radio-group label {
+            display: block;
+            padding: 8px 0;
+            cursor: pointer;
+        }
+
+        .radio-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .rsvp button {
+            width: 100%;
+            padding: 14px;
+            background: #b5651e;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .rsvp button:hover {
+            background: #8b4513;
+        }
+
+        .form-note {
+            font-size: 11px;
+            color: #999;
+            margin-top: 12px;
+        }
+
+        /* Той иелері */
+        .footer {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            font-size: 14px;
+            color: #8b7355;
+        }
+
+        .footer strong {
+            color: #b5651e;
+        }
+
+        /* Адаптив */
+        @media (max-width: 550px) {
+            .content {
+                padding: 0 20px 40px;
+            }
+            
+            .names h1 {
+                font-size: 28px;
+            }
+            
+            .timer-block span {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invitation-card">
+        <!-- ФОТО БЛОГЫ - ГРАДИЕНТТІ АШЫЛУ ЭФФЕКТІСІМЕН -->
+        <div class="hero-photo">
+            <img src="suret.jpg" alt="Мерейтой иелері">
+            <div class="gradient-overlay"></div> <!-- Бұл фотоны төмен қарай ағартады -->
+        </div>
+
+        <div class="content">
+            <!-- Исемдер -->
+            <div class="names">
+                <h1>70 ЖАС</h1>
+                <p>МЕРЕЙ ТОЙ</p>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Шақыру мәтіні -->
+            <div class="invite-text">
+                <p>
+                    Құрметті ағайын-туыс, бауырлар,<br>
+                    нағашы-жиен, бөлелер, құда-жекжат,<br>
+                    дос-жаран, әріптестер мен көршілер!<br>
+                    Сіздерді әкеміз бен анамыз <br>
+                    <strong>Бақытбек</strong> пен <strong>Назымның</strong><br>
+                    70 жас мерей тойына арналған салтанатты <br>
+                    дастарханымыздың қадірлі қонағы болуға шақырамыз <br>
+                </p>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Дата және уақыт -->
+            <div class="date-time">
+                <div class="date">📅 27 ШІЛДЕ 2026</div>
+                <div class="time">⏰ 17:00</div>
+            </div>
+
+            <!-- Мекен-жай -->
+            <div class="location">
+                <h3>📍 Мекен-жайы</h3>
+                <p>Ұзынғаш ауылы, Сүйінбай 14</p>
+                <p class="venue">🏨 "AI-ZER" мейрамханасы</p>
+                <p style="font-size: 12px; margin-top: 8px;">🗺️ Жетуге ыңғайлы болуы үшін картаны қолданыңыз</p>
+            </div>
+
+            <!-- Таймер -->
+            <div class="countdown">
+                <h3>🎉 ТОЙҒА ДЕЙІН 🎉</h3>
+                <div class="timer">
+                    <div class="timer-block">
+                        <span id="days">00</span>
+                        <label>Күн</label>
+                    </div>
+                    <div class="timer-block">
+                        <span id="hours">00</span>
+                        <label>Сағат</label>
+                    </div>
+                    <div class="timer-block">
+                        <span id="minutes">00</span>
+                        <label>Минут</label>
+                    </div>
+                    <div class="timer-block">
+                        <span id="seconds">00</span>
+                        <label>Секунд</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Растау формасы -->
+            <div class="rsvp">
+                <h3>📝 Қатысуыңызды растаңыз</h3>
+                <form action="https://formsubmit.co/ВАШ_EMAIL" method="POST">
+                    <input type="text" name="name" placeholder="Аты-жөніңіз" required>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="attendance" value="келемін" required> 
+                            ✅ Иә, әрине келе аламын
+                        </label>
+                        <label>
+                            <input type="radio" name="attendance" value="келмеймін"> 
+                            ❌ Жоқ, келе алмаймын
+                        </label>
+                    </div>
+                    <textarea name="message" rows="2" placeholder="💬 Тілектеріңіз, ескертулеріңіз..."></textarea>
+                    <button type="submit">📨 Жіберу</button>
+                </form>
+                <p class="form-note">* Жауабыңызды 20 шілдеге дейін күтеміз</p>
+            </div>
+
+            <!-- Той иелері -->
+            <div class="footer">
+                Той иелері: <strong>Балалары</strong>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Таймер (27 ШІЛДЕ 2026, 17:00)
+        function updateCountdown() {
+            const target = new Date(2026, 6, 27, 17, 0, 0);
+            const now = new Date();
+            const diff = target - now;
+
+            if (diff <= 0) {
+                document.getElementById('days').innerHTML = '00';
+                document.getElementById('hours').innerHTML = '00';
+                document.getElementById('minutes').innerHTML = '00';
+                document.getElementById('seconds').innerHTML = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerHTML = days.toString().padStart(2, '0');
+            document.getElementById('hours').innerHTML = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').innerHTML = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').innerHTML = seconds.toString().padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+
+</body>
+</html>
